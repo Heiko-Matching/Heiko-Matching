@@ -79,6 +79,15 @@ const TEACHER_ONLY_DEPARTMENT = "共通教科・その他";
 // 「管理者」はユーザーIDが admin のアカウントだけ（admin は新規登録できないので、ほかの人はなれない）
 const ADMIN_GRADE = "管理者";
 
+// 新規登録できるのは学校で配布されたGoogleアカウント（@fcs.ed.jp）だけ
+const SCHOOL_EMAIL_DOMAIN = "fcs.ed.jp";
+const SCHOOL_EMAIL_RULE_MESSAGE = "学校で配布されたGoogleアカウントのメールアドレス（@" + SCHOOL_EMAIL_DOMAIN + "）で登録してください";
+function isSchoolEmail(email) {
+  const value = String(email || "").trim().toLowerCase();
+  const at = value.lastIndexOf("@");
+  return at > 0 && value.indexOf("@") === at && value.slice(at + 1) === SCHOOL_EMAIL_DOMAIN;
+}
+
 const LINE_ACCESS_TOKEN = PropertiesService.getScriptProperties().getProperty("LINE_ACCESS_TOKEN") || "";
 const GEMINI_MODEL = PropertiesService.getScriptProperties().getProperty("GEMINI_MODEL") || "gemini-3.5-flash-lite";
 const USAGE_LOG_HEADERS = ["記録日時", "日付", "匿名ユーザーキー", "機能", "操作", "結果", "処理時間(ms)", "エラー内容"]; // 利用ログの見出しを定義する
@@ -911,6 +920,7 @@ function doPost(e) {
       if (!isAllowedNewUserId(registerUserId)) return createRes("error", USER_ID_RULE_MESSAGE);
       if (registerUserId.toLowerCase() === ADMIN_USER_ID) return createRes("error", "このユーザーIDは使用できません");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(registerEmail)) return createRes("error", "メールアドレスの形式を確認してください");
+      if (!isSchoolEmail(registerEmail)) return createRes("error", SCHOOL_EMAIL_RULE_MESSAGE);
       const passwordError = validatePasswordPolicy(data.password);
       if (passwordError) return createRes("error", passwordError);
       if (String(data.userId).length > 64 || String(data.email).length > 254 || String(data.name || "").length > 50) {

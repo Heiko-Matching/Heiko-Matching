@@ -1015,7 +1015,7 @@
 
                 <div class="name-wrapper" id="reg-email-wrapper">
 
-                    <input type="email" id="reg-email" aria-label="メールアドレス" name="email" maxlength="254" placeholder="メールアドレス（認証コード送信用）" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false">
+                    <input type="email" id="reg-email" aria-label="メールアドレス" name="email" maxlength="254" placeholder="学校のメールアドレス（@fcs.ed.jp）" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false">
 
                 </div>
 
@@ -2395,6 +2395,7 @@
             if (passwordError) return updateMsg(passwordError, "error");
             if (password !== confirm) return updateMsg("パスワードが一致しません", "error");
             if (!email.includes("@")) return updateMsg("メールアドレスの形式が正しくありません", "error");
+            if (!/^[^\s@]+@fcs\.ed\.jp$/i.test(email)) return updateMsg("学校で配布されたGoogleアカウントのメールアドレス（@fcs.ed.jp）で登録してください", "error");
             if (!document.getElementById("terms-agree").checked) {
                 document.getElementById("terms-agreement").scrollIntoView({ block: "center", behavior: "smooth" });
                 return updateMsg("利用規約とプライバシーポリシーを確認して、同意にチェックしてください", "error");
