@@ -891,6 +891,67 @@
 
         }
 
+    
+        /* ログイン画面：JM計算の紹介と、目立つ新規登録ボタン */
+        .login-jm-promo {
+            flex: 0 0 100%;
+            margin: 22px 0 0;
+            padding: 14px 16px;
+            border: 1px dashed var(--ui-line);
+            border-radius: 12px;
+            background: var(--ui-soft);
+            text-align: left;
+        }
+        .login-jm-promo-title {
+            margin: 0 0 6px;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--ui-ink);
+        }
+        .login-jm-promo-text {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--ui-ink);
+        }
+        .login-jm-promo-note {
+            margin: 6px 0 0;
+            font-size: 11px;
+            line-height: 1.6;
+            color: var(--ui-muted);
+        }
+        .btn-register-cta {
+            flex: 0 0 100%;
+            display: block;
+            width: 100%;
+            min-height: 46px;
+            margin-top: 12px;
+            padding: 10px 16px;
+            border: 2px solid var(--ui-green);
+            border-radius: 10px;
+            background: var(--ui-lime);
+            color: #1d2b24;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .btn-register-cta-sub {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .btn-register-cta-main {
+            display: block;
+            font-size: 16px;
+            font-weight: 800;
+        }
+        .btn-register-cta:hover {
+            box-shadow: 0 6px 18px rgba(37, 79, 61, 0.18);
+        }
+        .btn-register-cta:focus-visible {
+            outline: 3px solid color-mix(in srgb, var(--ui-green) 45%, transparent);
+            outline-offset: 2px;
+        }
     </style>
 
     <link rel="manifest" href="manifest.json?v=20261209c">
@@ -1034,7 +1095,7 @@
                 </div>
 
                 <p id="password-rule-note" style="display:none; margin:-4px 2px 14px; color:#64748b; font-size:12px; line-height:1.65;">
-                    半角4文字以上で、英大文字・英小文字・数字・記号を各1文字以上含めてください。同じ数字4桁の繰り返しや、1234・4321のような4桁の連番は使用できません。
+                    半角6文字以上で、英字と数字をそれぞれ1文字以上含めてください（記号も使えます）。同じ数字4桁の繰り返しや、1234・4321のような4桁の連番は使用できません。
                 </p>
 
                 <div id="message" class="message"></div>
@@ -1056,7 +1117,13 @@
 
                         <button type="submit" class="btn-submit-primary">ログイン</button>
 
-                        <button type="button" class="btn-flat" onclick="toggleMode('register')">新規登録はこちら</button>
+                        <!-- はじめての人向け：JM計算の紹介と新規登録への入口 -->
+                        <div class="login-jm-promo">
+                            <p class="login-jm-promo-title">ジュニアマイスター、今あと何点？</p>
+                            <p class="login-jm-promo-text">取った資格を選ぶだけで、合計点とシルバー・ゴールドまでの残りをすぐ計算。学科に合わせて、次に取るとよい資格も提案します。</p>
+                            <p class="login-jm-promo-note">※ 計算結果は目安です（β版）。申請は担当の先生に確認してください。</p>
+                        </div>
+                        <button type="button" class="btn-register-cta" onclick="toggleMode('register')"><span class="btn-register-cta-sub">はじめての人は</span><span class="btn-register-cta-main">新規登録して使ってみる</span></button>
 
                         <br>
 
@@ -1359,13 +1426,11 @@
         }
 
         function validatePassword(password) {
-            if (password.length < 4) return "パスワードは4文字以上で入力してください";
+            if (password.length < 6) return "パスワードは6文字以上で入力してください";
             if (password.length > 128) return "パスワードは128文字以内で入力してください";
             if (!/^[\x21-\x7E]+$/.test(password)) return "パスワードは半角英数字・記号のみ使用できます";
-            if (!/[A-Z]/.test(password)) return "パスワードに英大文字を1文字以上含めてください";
-            if (!/[a-z]/.test(password)) return "パスワードに英小文字を1文字以上含めてください";
+            if (!/[A-Za-z]/.test(password)) return "パスワードに英字を1文字以上含めてください";
             if (!/[0-9]/.test(password)) return "パスワードに数字を1文字以上含めてください";
-            if (!/[^A-Za-z0-9]/.test(password)) return "パスワードに記号を1文字以上含めてください";
             if (hasWeakNumberSequence(password)) return "同じ数字4桁の繰り返しや、1234・4321のような4桁の連番は使用できません";
             return "";
         }

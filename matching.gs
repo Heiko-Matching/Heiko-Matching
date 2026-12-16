@@ -3743,13 +3743,12 @@ function hasWeakNumberSequence(password) {
 
 function validatePasswordPolicy(password) {
   const value = String(password || "");
-  if (value.length < 4) return "パスワードは4文字以上で入力してください";
+  // 6文字以上・英字と数字をそれぞれ1文字以上（英大文字・記号は必須にしない）
+  if (value.length < 6) return "パスワードは6文字以上で入力してください";
   if (value.length > 128) return "パスワードは128文字以内で入力してください";
   if (!/^[\x21-\x7E]+$/.test(value)) return "パスワードは半角英数字・記号のみ使用できます";
-  if (!/[A-Z]/.test(value)) return "パスワードに英大文字を1文字以上含めてください";
-  if (!/[a-z]/.test(value)) return "パスワードに英小文字を1文字以上含めてください";
+  if (!/[A-Za-z]/.test(value)) return "パスワードに英字を1文字以上含めてください";
   if (!/[0-9]/.test(value)) return "パスワードに数字を1文字以上含めてください";
-  if (!/[^A-Za-z0-9]/.test(value)) return "パスワードに記号を1文字以上含めてください";
   if (hasWeakNumberSequence(value)) return "同じ数字4桁の繰り返しや、1234・4321のような4桁の連番は使用できません";
   return "";
 }

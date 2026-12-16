@@ -948,7 +948,7 @@
             dialog.innerHTML = `
                 <h2 id="password-dialog-title">パスワードを変更する</h2>
                 <ul class="user-id-notes">
-                    <li>半角4文字以上で、英大文字・英小文字・数字・記号を各1文字以上含めてください。</li>
+                    <li>半角6文字以上で、英字と数字をそれぞれ1文字以上含めてください（記号も使えます）。</li>
                     <li>1111や1234のような推測されやすい数字の並びは使えません。</li>
                     <li>変更すると、<strong>ほかの端末はログアウト</strong>になります。この端末はそのまま使えます。</li>
                 </ul>
@@ -985,7 +985,7 @@
                 const message = dialog.querySelector("#password-message");
                 const show = text => { message.textContent = text; };
                 if (!current || !next || !confirmation) return show("3つの欄をすべて入力してください。");
-                if (next.length < 4 || !/[A-Z]/.test(next) || !/[a-z]/.test(next) || !/[0-9]/.test(next) || !/[^A-Za-z0-9]/.test(next)) return show("新しいパスワードは4文字以上で、英大文字・英小文字・数字・記号を各1文字以上含めてください。");
+                if (next.length < 6 || !/[A-Za-z]/.test(next) || !/[0-9]/.test(next)) return show("新しいパスワードは6文字以上で、英字と数字をそれぞれ1文字以上含めてください。");
                 if (next !== confirmation) return show("新しいパスワードと確認の入力が一致しません。");
                 if (next === current) return show("今とは違うパスワードにしてください。");
                 busy = true;
